@@ -35,6 +35,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     // 3. Data Master Karyawan (pgsql_portal)
     Route::get('/employee/information', [AdminController::class, 'employee'])->name('employee.index');
+    Route::post('/employee/information', [AdminController::class, 'storeEmployee'])->name('employee.store');
     Route::post('/employee/{badge}/manager', [AdminController::class, 'updateManager'])->name('employee.manager');
     Route::patch('/employee/{badge}/manager', [AdminController::class, 'updateManager'])->name('employee.manager.update');
 

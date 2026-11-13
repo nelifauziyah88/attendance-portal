@@ -45,6 +45,60 @@
                         Information List</h1>
                 </div>
 
+                @if (session('success'))
+                    <div role="status" class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div role="alert" class="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+                        <p class="font-semibold">Karyawan belum dapat ditambahkan:</p>
+                        <ul class="mt-1 list-inside list-disc">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <details class="mt-6 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-6">
+                    <summary class="cursor-pointer text-sm font-semibold text-[#26346b]">Add employee</summary>
+                    <p class="mt-2 text-sm text-slate-500">Karyawan yang ditambahkan dapat mengisi RSVP. Check-in hanya tersedia setelah RSVP hadir.</p>
+                    <form method="POST" action="{{ route('admin.employee.store') }}" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        @csrf
+                        <label class="text-sm font-medium text-slate-700">Badge ID <span class="text-rose-600">*</span>
+                            <input name="badge_id" value="{{ old('badge_id') }}" required maxlength="50" class="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 outline-none focus:border-[#3563ff] focus:ring-4 focus:ring-blue-100">
+                        </label>
+                        <label class="text-sm font-medium text-slate-700">Name <span class="text-rose-600">*</span>
+                            <input name="name" value="{{ old('name') }}" required maxlength="255" class="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 outline-none focus:border-[#3563ff] focus:ring-4 focus:ring-blue-100">
+                        </label>
+                        <label class="text-sm font-medium text-slate-700">Department
+                            <input name="department" value="{{ old('department') }}" list="employee-departments" maxlength="255" placeholder="Choose or type a department" class="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 outline-none focus:border-[#3563ff] focus:ring-4 focus:ring-blue-100">
+                            <datalist id="employee-departments">
+                                @foreach ($departments as $option)
+                                    <option value="{{ $option }}"></option>
+                                @endforeach
+                            </datalist>
+                        </label>
+                        <label class="text-sm font-medium text-slate-700">Position
+                            <input name="position" value="{{ old('position') }}" list="employee-positions" maxlength="255" placeholder="Choose or type a position" class="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 outline-none focus:border-[#3563ff] focus:ring-4 focus:ring-blue-100">
+                            <datalist id="employee-positions">
+                                @foreach ($positions as $option)
+                                    <option value="{{ $option }}"></option>
+                                @endforeach
+                            </datalist>
+                        </label>
+                        <label class="flex min-h-11 items-center gap-3 self-end rounded-xl border border-slate-300 px-3 text-sm font-medium text-slate-700">
+                            <input type="checkbox" name="is_manager" value="1" @checked(old('is_manager')) class="size-4 rounded border-slate-300 text-[#3563ff] focus:ring-blue-200">
+                            Is this employee a manager?
+                        </label>
+                        <div class="sm:col-span-2 lg:col-span-3">
+                            <button type="submit" class="inline-flex h-11 items-center rounded-xl bg-[#3563ff] px-5 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100">Save employee</button>
+                        </div>
+                    </form>
+                </details>
+
                 <section
                     class="mt-6 min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-lg shadow-blue-100/50 sm:mt-8 sm:p-6 [animation:rise_.7s_.1s_ease-out_both]">
                     <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">

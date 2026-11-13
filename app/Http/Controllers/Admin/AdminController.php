@@ -10,6 +10,7 @@ use App\Models\EventControl;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Carbon\Carbon;
 
 class AdminController extends Controller
@@ -123,6 +124,12 @@ class AdminController extends Controller
             ->groupBy('department')
             ->orderBy('department')
             ->pluck('department');
+        $positions = MasterAttendance::query()
+            ->whereNotNull('position')
+            ->whereRaw("TRIM(position) <> ''")
+            ->distinct()
+            ->orderBy('position')
+            ->pluck('position');
 
         $employees = MasterAttendance::query()->when($search, function ($query, $search) {
             $query->where(function ($query) use ($search) {
@@ -142,7 +149,37 @@ class AdminController extends Controller
             'is_manager' => (bool) $employee->is_manager,
         ]);
 
-        return view('admin.employee.index', compact('employees', 'search', 'department', 'departments'));
+        return view('admin.employee.index', compact('employees', 'search', 'department', 'departments', 'positions'));
+    }
+
+    public function storeEmployee(Request $request)
+    {
+        if (! Auth::check()) {
+            return redirect()->route('admin.login');
+        }
+
+        $request->merge(['badge_id' => trim((string) $request->input('badge_id'))]);
+
+        $validated = $request->validate([
+            'badge_id' => ['required', 'string', 'max:50', Rule::unique('master_attendance', 'badge_id')],
+            'name' => ['required', 'string', 'max:255'],
+            'department' => ['nullable', 'string', 'max:255'],
+            'position' => ['nullable', 'string', 'max:255'],
+            'is_manager' => ['nullable', 'boolean'],
+        ], [
+            'badge_id.unique' => 'Badge ID sudah terdaftar.',
+        ]);
+
+        MasterAttendance::create([
+            'badge_id' => $validated['badge_id'],
+            'name' => trim($validated['name']),
+            'department' => $validated['department'] ?? null,
+            'position' => $validated['position'] ?? null,
+            'is_manager' => $request->boolean('is_manager'),
+        ]);
+
+        return redirect()->route('admin.employee.index')
+            ->with('success', 'Karyawan berhasil ditambahkan. Ia dapat mengisi RSVP melalui halaman invitation; check-in tersedia setelah RSVP hadir.');
     }
 
     public function updateManager(Request $request, string $badge)
