@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="h-full">
 
 <head>
@@ -57,7 +57,7 @@
 </head>
 
 <body
-    class="flex min-h-screen flex-col bg-[#faf5ff] bg-fixed bg-[radial-gradient(circle_at_top_left,rgba(217,70,239,0.14),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(34,211,238,0.12),transparent_45%)] font-normal text-[#3b0764] antialiased [font-family:'Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]">
+    class="flex min-h-screen flex-col bg-white bg-fixed bg-[radial-gradient(circle_at_top_left,rgba(0,28,255,0.08),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(124,156,252,0.10),transparent_45%)] font-normal text-slate-900 antialiased [font-family:'Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]">
 
     <main class="flex flex-1 flex-col">
         @yield('content')

@@ -8,6 +8,10 @@ use App\Http\Controllers\Admin\LuckySpinController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    if (\App\Support\FlowMode::bypassesCheckin()) {
+        return redirect()->route('admin.lucky-spin.index');
+    }
+
     return redirect()->route('invitation.index');
 });
 
@@ -35,6 +39,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     // 3. Data Master Karyawan (pgsql_portal)
     Route::get('/employee/information', [AdminController::class, 'employee'])->name('employee.index');
+    Route::post('/employee/information', [AdminController::class, 'storeEmployee'])->name('employee.store');
+    Route::patch('/employee/information/{employeeId}', [AdminController::class, 'updateEmployee'])->whereNumber('employeeId')->name('employee.update');
     Route::post('/employee/{badge}/manager', [AdminController::class, 'updateManager'])->name('employee.manager');
     Route::patch('/employee/{badge}/manager', [AdminController::class, 'updateManager'])->name('employee.manager.update');
 
@@ -49,6 +55,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::prefix('lucky-spin')->name('lucky-spin.')->group(function () {
         Route::get('/', [LuckySpinController::class, 'index'])->name('index');
+        Route::post('/flow-mode', [LuckySpinController::class, 'updateFlowMode'])->name('flow-mode.update');
         Route::post('/draw', [LuckySpinController::class, 'draw'])->name('draw');
         Route::delete('/forfeit/{badge}', [LuckySpinController::class, 'forfeit'])->name('forfeit');
         Route::delete('/remove/{badge}', [LuckySpinController::class, 'remove'])->name('remove');

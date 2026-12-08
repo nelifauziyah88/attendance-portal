@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="h-full">
 
 <head>
@@ -27,7 +27,7 @@
 @endphp
 
 <body
-    class="bg-[#f5f8ff] font-normal text-[#26346b] antialiased font-['Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]">
+    class="bg-white font-normal text-slate-900 antialiased font-['Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]">
     <div class="group/shell flex min-h-screen flex-col">
         <input type="checkbox" id="sidebar-toggle" class="sr-only">
 
@@ -38,7 +38,7 @@
 
             <main class="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
                 <div class="min-w-0 [animation:rise_.7s_ease-out_both]">
-                    <p class="text-xs font-medium text-[#3563ff]">{{ $event['name'] }}</p>
+                    <p class="text-xs font-medium text-[#001cff]">{{ $event['name'] }}</p>
                     <h1 class="mt-2 break-words text-2xl font-semibold tracking-tight min-[400px]:text-3xl sm:text-4xl">
                         Attendance List</h1>
                 </div>
@@ -102,7 +102,7 @@
                                             class="whitespace-nowrap border-b border-slate-100 px-3 py-4 text-slate-500 sm:px-5 sm:py-8">
                                             {{ $attendance['badge'] }}</td>
                                         <td
-                                            class="border-b border-slate-100 px-3 py-4 font-semibold text-[#26346b] sm:px-5 sm:py-8">
+                                            class="border-b border-slate-100 px-3 py-4 font-semibold text-[#10236f] sm:px-5 sm:py-8">
                                             {{ $attendance['name'] }}</td>
                                         <td class="border-b border-slate-100 px-3 py-4 text-slate-500 sm:px-5 sm:py-8">
                                             {{ $attendance['position'] }}</td>

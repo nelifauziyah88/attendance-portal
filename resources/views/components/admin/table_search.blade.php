@@ -1,4 +1,4 @@
-@props(['target', 'placeholder' => 'Search...'])
+﻿@props(['target', 'placeholder' => 'Search...'])
 
 <div {{ $attributes->class(['relative w-full sm:max-w-xs']) }}>
     <svg class="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>

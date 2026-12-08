@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Services\LuckySpinService;
 use App\Models\LuckySpin;
+use App\Support\FlowMode;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Exception;
 
 class LuckySpinController extends Controller
@@ -56,6 +58,7 @@ class LuckySpinController extends Controller
             'winners' => $stats['winners'],
             'winnerSlots' => $stats['winnerSlots'],
             'eligible' => $stats['eligible'],
+            'bypassCheckin' => FlowMode::bypassesCheckin(),
             'displayUrl' => route('admin.lucky-spin.display'),
             'participants' => $allParticipants->map(fn($p) => [
                 'badge' => $p->badge_id,
@@ -68,6 +71,25 @@ class LuckySpinController extends Controller
             'forfeited' => $forfeited, //Baru: daftar peserta yang di-forfeit
             'prizes' => $prizes,
         ]);
+    }
+
+    public function updateFlowMode(Request $request)
+    {
+        if (! Auth::check()) {
+            return redirect()->route('admin.login');
+        }
+
+        $validated = $request->validate([
+            'bypass_checkin' => ['required', 'boolean'],
+        ]);
+
+        FlowMode::setBypassCheckin((bool) $validated['bypass_checkin']);
+
+        return redirect()->route('admin.lucky-spin.index')
+            ->with('success', $validated['bypass_checkin']
+                ? 'Direct Spin aktif. Semua peserta di master attendance dapat masuk kandidat.'
+                : 'Mode normal aktif. Peserta harus RSVP hadir dan check-in.')
+            ->with('flow_mode_changed', true);
     }
 
     public function draw(Request $request)

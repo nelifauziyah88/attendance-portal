@@ -12,10 +12,18 @@ class InvitationController extends Controller
 
     public function index()
     {
+        if (\App\Support\FlowMode::bypassesCheckin()) {
+            return redirect()->route('admin.lucky-spin.index');
+        }
+
         return view('users.invitations.index');
     }
 public function findEmployee($badgeId)
     {
+        if (\App\Support\FlowMode::bypassesCheckin()) {
+            return response()->json(['success' => false, 'message' => 'Alur invitation sedang dinonaktifkan.'], 410);
+        }
+
         try {
             $employee = MasterAttendance::where('badge_id', $badgeId)->first();
 
@@ -50,6 +58,10 @@ public function findEmployee($badgeId)
 
     public function store(Request $request)
     {
+        if (\App\Support\FlowMode::bypassesCheckin()) {
+            return redirect()->route('admin.lucky-spin.index');
+        }
+
         $request->validate([
             'badge_id'   => 'required|string',
             'attendance' => 'required|in:yes,no',

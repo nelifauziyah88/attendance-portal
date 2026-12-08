@@ -1,16 +1,16 @@
-@extends('layouts.user')
+﻿@extends('layouts.user')
 
-@section('title', 'D&D 2026 Invitation')
+@section('title', 'Event Invitation')
 
 @php
     $event = [
         'poster' => 'images/poster.jpeg',
-        'title' => 'D&D 2026',
+        'title' => 'Event',
     ];
 @endphp
 
 @section('content')
-    <section class="shrink-0 overflow-hidden bg-[#2e1065]">
+    <section class="shrink-0 overflow-hidden bg-[#001cff]">
         <button type="button" id="posterTrigger" aria-label="View poster in full screen"
             class="group relative block w-full cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-fuchsia-400/70">
             <img src="{{ asset($event['poster']) }}" alt="{{ $event['title'] }}" class="block h-auto w-full"
@@ -184,8 +184,8 @@
                     title: titles[type] || titles.error,
                     text: message,
                     confirmButtonText: 'Mengerti',
-                    confirmButtonColor: '#3563ff',
-                    color: '#26346b',
+                    confirmButtonColor: '#001cff',
+                    color: '#10236f',
                     background: '#ffffff',
                     buttonsStyling: true,
                 });

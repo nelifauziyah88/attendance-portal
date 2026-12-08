@@ -11,13 +11,11 @@ use Exception;
 class LuckySpinService
 {
     /**
-     * Mengambil daftar seluruh peserta yang sudah Check-In.
+     * Mengambil daftar peserta yang memenuhi mode eligibility saat ini.
      */
     public function getParticipants()
     {
-        return MasterAttendance::query()
-            ->whereHas('attendance')
-            ->where('is_manager', false)
+        return $this->participantPool()
             ->whereNotIn(
                 'badge_id',
                 LuckySpin::query()
@@ -30,9 +28,7 @@ class LuckySpinService
 
     public function getEligibleParticipants()
     {
-        return MasterAttendance::query()
-            ->whereHas('attendance')
-            ->where('is_manager', false)
+        return $this->participantPool()
             // Keep forfeited badge records excluded; only Remove deletes the record and restores eligibility.
             ->whereNotIn('badge_id', LuckySpin::query()->select('badge_id')->whereNotNull('badge_id'));
     }
@@ -43,11 +39,26 @@ class LuckySpinService
         $winners = LuckySpin::activeWinner()->count();
 
         return [
-            'checkedIn' => MasterAttendance::whereHas('attendance')->count(),
+            'checkedIn' => \App\Support\FlowMode::bypassesCheckin()
+                ? $this->participantPool()->count()
+                : MasterAttendance::whereHas('attendance')->count(),
             'winners' => $winners,
             'winnerSlots' => Prize::sum('stock'),
             'eligible' => $this->getEligibleParticipants()->count(),
         ];
+    }
+
+    private function participantPool()
+    {
+        $query = MasterAttendance::query();
+
+        if (! \App\Support\FlowMode::bypassesCheckin()) {
+            $query->where('is_manager', false)
+                ->whereHas('confirmation', fn ($confirmation) => $confirmation->where('is_attending', true))
+                ->whereHas('attendance');
+        }
+
+        return $query;
     }
 
     /**

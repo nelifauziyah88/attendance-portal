@@ -12,6 +12,10 @@ class CheckInController extends Controller
 {
     public function index()
     {
+        if (\App\Support\FlowMode::bypassesCheckin()) {
+            return redirect()->route('admin.lucky-spin.index');
+        }
+
         $eventControl = EventControl::first();
 
         if (!$eventControl->event_start || !$eventControl->event_end) {
@@ -57,6 +61,10 @@ class CheckInController extends Controller
 
     public function findEmployee(string $badgeId)
     {
+        if (\App\Support\FlowMode::bypassesCheckin()) {
+            return response()->json(['success' => false, 'message' => 'Alur check-in sedang dinonaktifkan.'], 410);
+        }
+
         $scheduleError = $this->validateEventSchedule();
         if ($scheduleError) {
             return response()->json([
@@ -103,6 +111,10 @@ class CheckInController extends Controller
 
     public function store(Request $request)
     {
+        if (\App\Support\FlowMode::bypassesCheckin()) {
+            return redirect()->route('admin.lucky-spin.index');
+        }
+
         $scheduleError = $this->validateEventSchedule();
         if ($scheduleError) {
             return response()->json([
