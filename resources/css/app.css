@@ -8,4 +8,223 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand-primary: #001cff;
+    --color-brand-secondary: #003eff;
+    --color-brand-soft: #7c9cfc;
+    --color-brand-white: #ffffff;
+
+    --color-blue-50: #f4f6ff;
+    --color-blue-100: #e9edff;
+    --color-blue-200: #d2dcff;
+    --color-blue-300: #afc1ff;
+    --color-blue-400: #7c9cfc;
+    --color-blue-500: #3565ff;
+    --color-blue-600: #001cff;
+    --color-blue-700: #003eff;
+    --color-blue-800: #1029b8;
+    --color-blue-900: #14236f;
+    --color-blue-950: #0b153e;
+
+    --color-violet-50: #f4f6ff;
+    --color-violet-100: #e9edff;
+    --color-violet-200: #d2dcff;
+    --color-violet-300: #afc1ff;
+    --color-violet-400: #7c9cfc;
+    --color-violet-500: #3565ff;
+    --color-violet-600: #001cff;
+    --color-violet-700: #003eff;
+    --color-violet-800: #1029b8;
+    --color-violet-900: #14236f;
+    --color-violet-950: #0b153e;
+
+    --color-purple-50: #f4f6ff;
+    --color-purple-100: #e9edff;
+    --color-purple-200: #d2dcff;
+    --color-purple-300: #afc1ff;
+    --color-purple-400: #7c9cfc;
+    --color-purple-500: #3565ff;
+    --color-purple-600: #001cff;
+    --color-purple-700: #003eff;
+    --color-purple-800: #1029b8;
+    --color-purple-900: #14236f;
+    --color-purple-950: #0b153e;
+
+    --color-fuchsia-50: #f4f6ff;
+    --color-fuchsia-100: #e9edff;
+    --color-fuchsia-200: #d2dcff;
+    --color-fuchsia-300: #afc1ff;
+    --color-fuchsia-400: #7c9cfc;
+    --color-fuchsia-500: #3565ff;
+    --color-fuchsia-600: #001cff;
+    --color-fuchsia-700: #003eff;
+    --color-fuchsia-800: #1029b8;
+    --color-fuchsia-900: #14236f;
+    --color-fuchsia-950: #0b153e;
+}
+
+@layer base {
+    body {
+        background-color: #ffffff;
+        background-image:
+            radial-gradient(circle at 8% 0%, rgba(124, 156, 252, .16), transparent 32rem),
+            radial-gradient(circle at 96% 12%, rgba(0, 62, 255, .07), transparent 28rem);
+    }
+}
+
+@layer components {
+    .cosmic-page {
+        min-height: 100%;
+        background-color: #ffffff;
+        background-image:
+            radial-gradient(circle at 4% 0%, rgba(124, 156, 252, .22), transparent 34rem),
+            radial-gradient(circle at 96% 12%, rgba(0, 62, 255, .08), transparent 32rem),
+            linear-gradient(180deg, rgba(255, 255, 255, .88), #ffffff 55%);
+    }
+
+    .cosmic-navbar,
+    .cosmic-modal-header {
+        color: #ffffff;
+        background-image:
+            radial-gradient(circle at 86% 0%, rgba(124, 156, 252, .4), transparent 22rem),
+            linear-gradient(135deg, #001cff 0%, #003eff 100%);
+    }
+
+    .cosmic-navbar {
+        border-color: rgba(255, 255, 255, .28);
+        box-shadow: 0 8px 30px -14px rgba(0, 28, 255, .55);
+    }
+
+    .cosmic-sidebar {
+        background-image:
+            radial-gradient(circle at 0% 0%, rgba(124, 156, 252, .2), transparent 20rem),
+            linear-gradient(180deg, rgba(255, 255, 255, .98), #ffffff);
+        border-color: rgba(124, 156, 252, .42);
+    }
+
+    .cosmic-nav-active {
+        color: #ffffff;
+        background-image:
+            radial-gradient(circle at 100% 0%, rgba(124, 156, 252, .35), transparent 12rem),
+            linear-gradient(100deg, #001cff, #003eff);
+        box-shadow: 0 8px 20px -12px rgba(0, 28, 255, .75);
+    }
+
+    .cosmic-surface {
+        background: rgba(255, 255, 255, .96);
+        border: 1px solid rgba(124, 156, 252, .45);
+        box-shadow: 0 12px 32px -4px rgba(0, 28, 255, .16);
+        backdrop-filter: blur(14px);
+    }
+
+    .cosmic-banner {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        color: #ffffff;
+        background-image:
+            radial-gradient(circle at 82% 0%, rgba(124, 156, 252, .4), transparent 24rem),
+            linear-gradient(135deg, #001cff 0%, #003eff 100%);
+        box-shadow: 0 16px 36px -12px rgba(0, 28, 255, .42);
+    }
+
+    .cosmic-banner::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: '';
+        opacity: .62;
+        pointer-events: none;
+        background-image:
+            radial-gradient(1.5px 1.5px at 12% 28%, #ffffff 45%, transparent 60%),
+            radial-gradient(1px 1px at 36% 76%, #ffffff 45%, transparent 60%),
+            radial-gradient(2px 2px at 72% 30%, #ffffff 45%, transparent 60%),
+            radial-gradient(1px 1px at 91% 68%, #ffffff 45%, transparent 60%);
+    }
+
+    .cosmic-table-head {
+        background-image:
+            radial-gradient(circle at 90% 0%, rgba(124, 156, 252, .34), transparent 18rem),
+            linear-gradient(110deg, #001cff, #003eff);
+    }
+
+    .cosmic-badge {
+        display: inline-flex;
+        align-items: center;
+        max-width: 18rem;
+        border: 1px solid rgba(124, 156, 252, .78);
+        border-radius: 9999px;
+        background: rgba(124, 156, 252, .18);
+        padding: .3rem .7rem;
+        color: #001cff;
+        font-size: .75rem;
+        font-weight: 600;
+        line-height: 1.1rem;
+    }
+
+    .cosmic-modal {
+        border: 1px solid rgba(124, 156, 252, .62);
+        background: rgba(255, 255, 255, .97);
+        color: #10236f;
+        box-shadow: 0 24px 70px -18px rgba(0, 28, 255, .42);
+        backdrop-filter: blur(16px);
+    }
+
+    .cosmic-input {
+        display: block;
+        width: 100%;
+        height: 2.75rem;
+        margin-top: .35rem;
+        border: 1px solid rgba(124, 156, 252, .55);
+        border-radius: .75rem;
+        background: #ffffff;
+        padding: 0 .85rem;
+        color: #10236f;
+        outline: none;
+        transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .cosmic-input:focus {
+        border-color: #003eff;
+        box-shadow: 0 0 0 4px rgba(124, 156, 252, .3);
+    }
+
+    .cosmic-cta {
+        color: #ffffff;
+        background-image: linear-gradient(90deg, #001cff, #003eff);
+        box-shadow: 0 8px 22px -10px rgba(0, 28, 255, .65);
+        transition: box-shadow .2s ease, transform .2s ease;
+    }
+
+    .cosmic-cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 0 20px rgba(124, 156, 252, .75);
+    }
+
+    .cosmic-nebula {
+        background-color: #001cff;
+        background-image:
+            radial-gradient(ellipse at 50% 45%, rgba(124, 156, 252, .36), transparent 42%),
+            radial-gradient(circle at 12% 10%, rgba(124, 156, 252, .3), transparent 28%),
+            linear-gradient(135deg, #001cff 0%, #003eff 100%);
+    }
+
+    .cosmic-stars {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .cosmic-stars::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: '';
+        pointer-events: none;
+        opacity: .55;
+        background-image:
+            radial-gradient(1px 1px at 8% 18%, #ffffff 50%, transparent 65%),
+            radial-gradient(1.5px 1.5px at 26% 72%, #ffffff 50%, transparent 65%),
+            radial-gradient(1px 1px at 48% 24%, #ffffff 50%, transparent 65%),
+            radial-gradient(1.5px 1.5px at 69% 82%, #ffffff 50%, transparent 65%),
+            radial-gradient(1px 1px at 88% 37%, #ffffff 50%, transparent 65%);
+    }
 }
