@@ -18,9 +18,9 @@ class CheckInController extends Controller
 
         $eventControl = EventControl::first();
 
-        if (!$eventControl->event_start || !$eventControl->event_end) {
+        if (!$eventControl || !$eventControl->event_start || !$eventControl->event_end) {
             abort(404);
-    }
+        }
 
         $now = Carbon::now();
 

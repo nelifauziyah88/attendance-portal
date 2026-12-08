@@ -15,7 +15,6 @@ class AppServiceProvider extends ServiceProvider
     {
         if (config('app.env') === 'production') {
             URL::forceRootUrl(config('app.url'));
-            URL::forceScheme('https');
         }
         if (config('app.env') === 'local') {
             URL::forceRootUrl(config('app.url'));
