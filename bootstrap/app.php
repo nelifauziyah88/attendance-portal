@@ -25,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->api(prepend: [
             EnsureValidJson::class,
         ]);
+        $middleware->redirectGuestsTo(fn (Request $request) => route('admin.login'));
         $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
