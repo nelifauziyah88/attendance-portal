@@ -6,7 +6,9 @@ import '@fontsource/plus-jakarta-sans/400.css';
 import '@fontsource/plus-jakarta-sans/500.css';
 import '@fontsource/plus-jakarta-sans/600.css';
 import confetti from 'canvas-confetti';
-import ExcelJS from 'exceljs';
+// Use the prebuilt browser bundle. The package's main entry is Node-oriented
+// and pulls in `temp`, whose legacy octal literals cannot be bundled by Vite.
+import ExcelJS from 'exceljs/dist/exceljs.min.js';
 
 window.ExcelJS = ExcelJS;
 window.Swal = Swal;

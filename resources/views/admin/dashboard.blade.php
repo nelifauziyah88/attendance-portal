@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="h-full">
 
 <head>
@@ -41,7 +41,7 @@
 @endphp
 
 <body
-    class="bg-[#f8f4ff] font-normal text-[#2e1065] antialiased [font-family:'Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]">
+    class="bg-white font-normal text-slate-900 antialiased [font-family:'Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]">
     <div class="group/shell flex min-h-screen flex-col">
         <input type="checkbox" id="sidebar-toggle" class="sr-only">
 
@@ -74,7 +74,7 @@
                     </span>
                     <span class="min-w-0">
                         <span class="block text-[10px] font-semibold tracking-widest text-slate-500">SET CHECK-IN SCHEDULE</span>
-                        <span id="checkin-summary" class="mt-1 block truncate text-sm font-semibold text-[#2e1065] sm:text-base">
+                        <span id="checkin-summary" class="mt-1 block truncate text-sm font-semibold text-[#10236f] sm:text-base">
                             @if(isset($eventControl) && $eventControl->event_start && $eventControl->event_end)
                                 {{ $eventControl->event_start->format('d M Y, H:i') }}
                                 -
@@ -85,7 +85,7 @@
                         </span>
                     </span>
                 </span>
-                <span class="hidden shrink-0 items-center gap-1.5 rounded-xl border-2 border-violet-200 px-4 py-2 text-xs font-medium text-[#7a2cc0] sm:inline-flex">
+                <span class="hidden shrink-0 items-center gap-1.5 rounded-xl border-2 border-violet-200 px-4 py-2 text-xs font-medium text-[#001cff] sm:inline-flex">
                     Set schedule
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
                         <path d="m9 6 6 6-6 6" />
@@ -94,7 +94,7 @@
             </button>
 
                 <section
-                    class="relative mt-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#a3248f] via-[#5b1b7a] to-[#2e1065] px-5 py-6 text-white shadow-xl shadow-fuchsia-200/60 sm:px-8 sm:py-7 [animation:rise_.7s_.1s_ease-out_both]">
+                    class="relative mt-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#001cff] via-[#003eff] to-[#10236f] px-5 py-6 text-white shadow-xl shadow-fuchsia-200/60 sm:px-8 sm:py-7 [animation:rise_.7s_.1s_ease-out_both]">
                     <p class="text-[11px] font-medium tracking-widest text-cyan-200">LIVE EVENT SUMMARY</p>
                     <h2 class="mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl">A clear view of every
                         guest.</h2>
@@ -132,7 +132,7 @@
                                     <p class="mt-1 text-xs text-slate-500">{{ $chart['subtitle'] }}</p>
                                 </div>
                                 <span
-                                    class="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-[#7a2cc0]">{{ number_format($chart['total']) }}
+                                    class="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-[#001cff]">{{ number_format($chart['total']) }}
                                     total</span>
                             </div>
 
@@ -160,7 +160,7 @@
                                     <div class="pointer-events-none absolute inset-0 grid place-items-center">
                                         <div class="text-center">
                                             <p data-chart-percent
-                                                class="text-3xl font-semibold tracking-tight text-[#2e1065]">
+                                                class="text-3xl font-semibold tracking-tight text-[#10236f]">
                                                 {{ $chart['segments'][0]['percent'] }}%</p>
                                             <p data-chart-label class="mt-1 text-xs font-medium text-slate-500">
                                                 {{ $chart['segments'][0]['label'] }}</p>
@@ -177,21 +177,21 @@
                                                 <span @class(['size-3 shrink-0 rounded-full', $segment['class']])></span>
                                                 <span class="min-w-0">
                                                     <span
-                                                        class="block truncate text-sm font-semibold text-[#2e1065]">{{ $segment['label'] }}</span>
+                                                        class="block truncate text-sm font-semibold text-[#10236f]">{{ $segment['label'] }}</span>
                                                     <span class="mt-0.5 block text-xs text-slate-500"
                                                         data-chart-detail="{{ $segmentIndex }}">{{ number_format($segment['value']) }}
                                                         data</span>
                                                 </span>
                                             </span>
                                             <span
-                                                class="shrink-0 text-sm font-semibold text-[#7a2cc0]">{{ $segment['percent'] }}%</span>
+                                                class="shrink-0 text-sm font-semibold text-[#001cff]">{{ $segment['percent'] }}%</span>
                                         </button>
                                     @endforeach
                                 </div>
                             </div>
 
                             <div class="mt-5 rounded-xl border border-violet-100 bg-white px-4 py-3 text-sm">
-                                <p class="font-semibold text-[#2e1065]" data-chart-active-title>
+                                <p class="font-semibold text-[#10236f]" data-chart-active-title>
                                     {{ $chart['segments'][0]['label'] }}</p>
                                 <p class="mt-1 text-xs text-slate-500" data-chart-active-detail>
                                     {{ number_format($chart['segments'][0]['value']) }} of
@@ -209,10 +209,10 @@
     </div>
 
     <dialog id="checkin-modal" aria-labelledby="checkin-title"
-    class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-violet-200/70 bg-white p-0 text-[#2e1065] shadow-2xl shadow-fuchsia-200/60 backdrop:bg-[#1a0640]/60 backdrop:backdrop-blur-sm">
+    class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-violet-200/70 bg-white p-0 text-[#10236f] shadow-2xl shadow-fuchsia-200/60 backdrop:bg-[#1a0640]/60 backdrop:backdrop-blur-sm">
     <form id="checkin-form" action="{{ route('admin.schedule.update') }}" method="POST" class="p-5 sm:p-6">
         @csrf
-        <input type="hidden" name="event_name" value="{{ $setting->event_name ?? 'D&D 2026' }}">
+        <input type="hidden" name="event_name" value="{{ $setting->event_name ?? 'EVENT' }}">
         <input type="hidden" id="event_start" name="event_start">
         <input type="hidden" id="event_end" name="event_end">
 
@@ -222,7 +222,7 @@
                 <p class="mt-1 text-xs text-slate-500">Set when check-in opens and closes.</p>
             </div>
             <button type="button" data-checkin-close aria-label="Close"
-                class="grid size-8 shrink-0 place-items-center rounded-lg text-slate-400 transition duration-300 hover:bg-violet-50 hover:text-[#2e1065]">
+                class="grid size-8 shrink-0 place-items-center rounded-lg text-slate-400 transition duration-300 hover:bg-violet-50 hover:text-[#10236f]">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
                     <path d="M18 6 6 18" />
                     <path d="m6 6 12 12" />
@@ -272,11 +272,11 @@
 
         <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <button type="button" data-checkin-close
-                class="flex h-11 items-center justify-center rounded-xl border-2 border-violet-200 bg-white px-6 text-sm font-medium text-[#7a2cc0] transition duration-300 hover:border-[#7a2cc0] active:scale-[.98]">
+                class="flex h-11 items-center justify-center rounded-xl border-2 border-violet-200 bg-white px-6 text-sm font-medium text-[#001cff] transition duration-300 hover:border-[#001cff] active:scale-[.98]">
                 Cancel
             </button>
             <button type="submit"
-                class="flex h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#c02a9c] to-[#6a2fe0] px-8 text-sm font-medium text-white shadow-lg shadow-fuchsia-400/40 transition duration-300 hover:-translate-y-0.5 hover:brightness-110 active:scale-[.98]">
+                class="flex h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#001cff] to-[#003eff] px-8 text-sm font-medium text-white shadow-lg shadow-fuchsia-400/40 transition duration-300 hover:-translate-y-0.5 hover:brightness-110 active:scale-[.98]">
                 Confirm
             </button>
         </div>

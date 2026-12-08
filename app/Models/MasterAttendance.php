@@ -13,6 +13,8 @@ class MasterAttendance extends Model
         'badge_id',
         'name',
         'department',
+        'total_points',
+        'whatsapp_number',
         'position',
         'project',
         'company',
@@ -21,11 +23,24 @@ class MasterAttendance extends Model
 
     protected function casts(): array
     {
-        return ['is_manager' => 'boolean'];
+        return [
+            'is_manager' => 'boolean',
+            'total_points' => 'integer',
+        ];
     }
 
     public function attendance(): HasOne
     {
         return $this->hasOne(Attendance::class, 'badge_id', 'badge_id');
+    }
+
+    public function invitation(): HasOne
+    {
+        return $this->hasOne(Invitation::class, 'badge_id', 'badge_id');
+    }
+
+    public function confirmation(): HasOne
+    {
+        return $this->hasOne(Confirmation::class, 'badge_id', 'badge_id');
     }
 }

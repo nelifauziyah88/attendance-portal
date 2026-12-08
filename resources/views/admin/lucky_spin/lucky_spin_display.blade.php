@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="h-full">
 
 <head>
@@ -75,7 +75,7 @@
 @endphp
 
 <body
-    class="h-screen h-dvh overflow-hidden bg-gradient-to-tr from-[#a0237c] via-[#5a1a85] to-[#2a0b5c] font-normal text-white antialiased [font-family:'Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]"
+    class="cosmic-nebula cosmic-stars h-screen h-dvh overflow-hidden font-normal text-white antialiased [font-family:'Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]"
     data-display data-draw="{{ $draw }}" data-eligible="{{ $eligible }}" data-winner-slots="{{ $winnerSlots }}"
     data-history="{{ json_encode($recentWinners) }}" data-draw-url="{{ $drawUrl ?? '' }}"
     data-csrf-token="{{ $csrfToken ?? csrf_token() }}" data-intro-sound="{{ $sounds['intro'] }}"
@@ -84,13 +84,13 @@
 
     <div class="relative flex h-full flex-col p-3 sm:p-6">
         <div
-            class="pointer-events-none absolute inset-3 rounded-[2rem] border-2 border-[#5ad2ff]/60 shadow-[0_0_32px_rgba(74,168,255,.45),inset_0_0_32px_rgba(74,168,255,.2)] sm:inset-6">
+            class="pointer-events-none absolute inset-3 rounded-[2rem] border-2 border-[#7c9cfc]/70 shadow-[0_0_32px_rgba(124,156,252,.4),inset_0_0_32px_rgba(124,156,252,.2)] sm:inset-6">
         </div>
 
         <header class="relative flex shrink-0 items-center justify-between gap-3 px-6 pt-4 sm:px-12 sm:pt-6">
             <div class="flex min-w-0 items-center gap-3 sm:gap-4">
                 <span
-                    class="grid size-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white shadow-xl shadow-[#2a0b5c]/40 sm:size-14">
+                    class="grid size-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white shadow-xl shadow-[#0b153e]/40 sm:size-14">
                     <img src="{{ asset($event['logo']) }}" alt="{{ $event['company'] }}"
                         class="size-full object-contain p-2">
                 </span>
@@ -104,7 +104,7 @@
         <main
             class="relative flex min-h-0 flex-1 flex-col items-center overflow-hidden px-4 text-center [animation:rise_.8s_ease-out_both]">
             <div class="flex h-full min-h-0 w-full min-w-0 flex-col items-center justify-center py-4">
-                <p class="shrink-0 text-sm font-semibold tracking-widest text-[#bfe6ff] sm:text-lg">LUCKY DRAW</p>
+                <p class="shrink-0 text-sm font-semibold tracking-widest text-[#dbe4ff] sm:text-lg">LUCKY DRAW</p>
                 <h1
                     class="mt-1 shrink-0 break-words text-2xl font-semibold tracking-tight min-[400px]:text-3xl sm:text-4xl lg:text-5xl">
                     Who will be our next lucky winner?</h1>
@@ -113,25 +113,25 @@
                     class="mx-auto mt-4 max-w-5xl shrink-0 opacity-0 blur-2xl pointer-events-none transition-all duration-700 sm:mt-6" />
 
                 <button type="button" data-spin
-                    class="mt-5 flex h-12 w-full max-w-xs shrink-0 items-center justify-center rounded-xl bg-white px-10 text-sm font-semibold text-[#7a2cc0] shadow-lg shadow-[#2a0b5c]/40 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-fuchsia-500/40 active:scale-[.98] disabled:pointer-events-none disabled:opacity-60 sm:mt-6 sm:w-auto sm:max-w-none">
+                    class="mt-5 flex h-12 w-full max-w-xs shrink-0 items-center justify-center rounded-xl bg-white px-10 text-sm font-bold text-[#001cff] shadow-lg shadow-[#071552]/40 transition duration-300 hover:-translate-y-0.5 hover:text-[#003eff] hover:shadow-xl hover:shadow-blue-200/40 active:scale-[.98] disabled:pointer-events-none disabled:opacity-60 sm:mt-6 sm:w-auto sm:max-w-none">
                     Draw Winner
                 </button>
 
                 <section data-winners-section
-                    class="mt-5 hidden min-h-0 w-full min-w-0 max-w-5xl flex-col rounded-2xl border border-[#5ad2ff]/50 bg-[#1b0850]/40 p-4 text-left shadow-[0_0_24px_rgba(74,168,255,.3)] backdrop-blur-sm [&:not(.hidden)]:flex sm:mt-6 sm:p-5">
+                    class="mt-5 hidden min-h-0 w-full min-w-0 max-w-5xl flex-col rounded-2xl border border-[#7c9cfc]/70 bg-[#071552]/55 p-4 text-left shadow-[0_0_24px_rgba(124,156,252,.3)] backdrop-blur-sm [&:not(.hidden)]:flex sm:mt-6 sm:p-5">
                     <div class="flex shrink-0 items-center justify-between gap-3">
-                        <h2 class="text-sm font-semibold tracking-widest text-[#bfe6ff]">WINNERS</h2>
+                        <h2 class="text-sm font-semibold tracking-widest text-[#dbe4ff]">WINNERS</h2>
 
                         <button type="button" data-winners-toggle aria-expanded="true"
-                            class="inline-flex h-8 items-center justify-center rounded-lg border border-[#5ad2ff]/50 bg-white/10 px-3 text-xs font-medium tracking-wider text-[#bfe6ff] transition duration-300 hover:bg-white/20 active:scale-[.98]">
+                            class="inline-flex h-8 items-center justify-center rounded-lg border border-[#7c9cfc]/70 bg-white/10 px-3 text-xs font-semibold tracking-wider text-[#e5ebff] transition duration-300 hover:bg-white/20 active:scale-[.98]">
                             Hide
                         </button>
                     </div>
 
                     <div data-winners-body
-                        class="mt-3 min-h-0 max-h-[13rem] flex-1 overflow-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#5ad2ff_transparent]">
+                        class="mt-3 min-h-0 max-h-[13rem] flex-1 overflow-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#7c9cfc_transparent]">
                         <table class="w-full min-w-[40rem] text-left text-sm">
-                            <thead class="sticky top-0 z-10 bg-[#1b0850]">
+                            <thead class="sticky top-0 z-10 bg-[#071552]">
                                 <tr class="text-xs font-semibold tracking-wider text-purple-200">
                                     @foreach ($columns as $label)
                                         <th class="whitespace-nowrap px-3 py-2 sm:px-4">{{ $label }}</th>
@@ -146,14 +146,15 @@
         </main>
 
         <div data-overlay
-            class="pointer-events-none absolute inset-0 z-30 grid place-items-center bg-[#1a0640]/60 opacity-0 backdrop-blur-sm transition duration-500">
+            class="pointer-events-none absolute inset-0 z-30 grid place-items-center bg-[#071552]/75 opacity-0 backdrop-blur-sm transition duration-500">
             <div data-card
-                class="mx-4 max-w-[calc(100%-2rem)] scale-90 rounded-3xl border-4 border-[#5ad2ff] bg-white px-5 py-8 text-center text-[#2a0b5c] shadow-[0_0_48px_rgba(74,168,255,.7)] transition duration-500 sm:px-16 sm:py-10">
+                class="mx-4 max-w-[calc(100%-2rem)] scale-90 rounded-3xl border-4 border-[#7c9cfc] bg-white px-5 py-8 text-center text-[#0b153e] shadow-[0_0_48px_rgba(0,28,255,.35)] transition duration-500 sm:px-16 sm:py-10">
                 <p data-winner-name
                     class="break-words text-3xl font-semibold tracking-tight min-[400px]:text-4xl sm:text-6xl"></p>
                 <p data-winner-badge
-                    class="mt-3 break-words text-xs font-semibold tracking-widest text-[#b0249a] sm:mt-4 sm:text-lg">
+                    class="mt-3 break-words text-sm font-bold tracking-widest text-[#001cff] sm:mt-4 sm:text-xl">
                 </p>
+                <p data-winner-department class="mt-2 break-words text-sm font-medium text-slate-600 sm:text-xl"></p>
             </div>
         </div>
     </div>
@@ -183,6 +184,7 @@
         const card = document.querySelector('[data-card]');
         const name = document.querySelector('[data-winner-name]');
         const badge = document.querySelector('[data-winner-badge]');
+        const department = document.querySelector('[data-winner-department]');
         const section = document.querySelector('[data-winners-section]');
         const winnersToggle = document.querySelector('[data-winners-toggle]');
         const winnersBody = document.querySelector('[data-winners-body]');
@@ -213,7 +215,7 @@
         const INTRO_VOLUME = 0.7;
         const MIN_RATE = 0.5;
         const MAX_RATE = 2;
-        const CONFETTI_COLORS = ['#ffffff', '#e9b6ff', '#ff5fd2', '#5ad2ff', '#ffd666'];
+        const CONFETTI_COLORS = ['#ffffff', '#7c9cfc', '#003eff', '#dbe4ff', '#001cff'];
 
         let participants = JSON.parse(reel.dataset.participants || '[]');
         let count = participants.length;
@@ -481,9 +483,10 @@
             }
         };
 
-        const setResult = (title, winnerName = '', winnerBadge = '') => {
+        const setResult = (title, winnerName = '', winnerBadge = '', winnerDepartment = '') => {
             name.textContent = winnerName;
             badge.textContent = winnerBadge;
+            department.textContent = winnerDepartment;
             toggleOverlay(title === 'WINNER');
         };
 
@@ -689,7 +692,7 @@
                     icon: 'error',
                     title: 'Draw failed',
                     text: error.message,
-                    confirmButtonColor: '#6a2fe0',
+                    confirmButtonColor: '#001cff',
                 });
             }
         };
@@ -715,7 +718,8 @@
             setResult(
                 'WINNER',
                 winner.name,
-                `BADGE ID: ${winner.badge}`
+                `BADGE ID: ${winner.badge}`,
+                winner.department || 'Department not set'
             );
 
             const winnerIndex = participants.findIndex(

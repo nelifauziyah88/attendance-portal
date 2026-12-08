@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="h-full">
 
 <head>
@@ -81,25 +81,25 @@
 @endphp
 
 <body
-    class="flex min-h-screen flex-col bg-[#f8f4ff] font-normal text-[#2e1065] antialiased font-['Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]">
+    class="flex min-h-screen flex-col bg-white font-normal text-slate-900 antialiased font-['Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]">
 
     <main class="grid flex-1 lg:grid-cols-2">
         <aside
-            class="relative hidden overflow-hidden bg-gradient-to-tr from-[#a3248f] via-[#5b1b7a] to-[#2e1065] p-16 text-white lg:flex lg:flex-col">
+            class="relative hidden overflow-hidden bg-gradient-to-tr from-[#001cff] via-[#003eff] to-[#10236f] p-16 text-white lg:flex lg:flex-col">
             <div class="sparkles pointer-events-none absolute inset-0 [animation:twinkle_4s_ease-in-out_infinite]"></div>
 
             <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-56 w-full opacity-80" viewBox="0 0 800 240"
                 preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
                 <defs>
                     <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#7c3aed" stop-opacity=".55" />
-                        <stop offset="1" stop-color="#2e1065" stop-opacity=".1" />
+<stop offset="0" stop-color="#003eff" stop-opacity=".55" />
+                        <stop offset="1" stop-color="#10236f" stop-opacity=".1" />
                     </linearGradient>
                 </defs>
                 <path d="M0 240V150L110 90 210 160 330 60 450 150 560 100 680 170 800 120V240Z" fill="url(#peak)" />
                 <path
                     d="M0 150L110 90 210 160 330 60 450 150 560 100 680 170 800 120M110 90L150 240M210 160L150 240M210 160L260 240M330 60L260 240M330 60L400 240M450 150L400 240M450 150L520 240M560 100L520 240M560 100L620 240M680 170L620 240M680 170L740 240M800 120L740 240M210 160L330 60M450 150L330 60M450 150L560 100M680 170L560 100"
-                    stroke="#67d4ff" stroke-opacity=".75" stroke-width="1.2" stroke-linejoin="round" />
+stroke="#7c9cfc" stroke-opacity=".75" stroke-width="1.2" stroke-linejoin="round" />
             </svg>
 
             @foreach ($clusters as $position)

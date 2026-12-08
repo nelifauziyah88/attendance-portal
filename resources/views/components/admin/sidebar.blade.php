@@ -1,4 +1,4 @@
-@props(['active' => 'dashboard'])
+﻿@props(['active' => 'dashboard'])
 
 @php
     $items = [
@@ -44,10 +44,10 @@
 @endphp
 
 <label for="sidebar-toggle"
-    class="pointer-events-none fixed inset-0 top-16 z-20 bg-[#2e1065]/30 opacity-0 transition duration-300 group-has-[#sidebar-toggle:checked]/shell:pointer-events-auto group-has-[#sidebar-toggle:checked]/shell:opacity-100 lg:hidden"></label>
+    class="pointer-events-none fixed inset-0 top-16 z-20 bg-[#001cff]/25 opacity-0 transition duration-300 group-has-[#sidebar-toggle:checked]/shell:pointer-events-auto group-has-[#sidebar-toggle:checked]/shell:opacity-100 lg:hidden"></label>
 
 <aside
-    class="fixed bottom-0 left-0 top-16 z-30 w-64 max-w-[85vw] -translate-x-full overflow-hidden border-r border-violet-200/70 bg-white shadow-2xl shadow-violet-900/10 transition-[width,transform] duration-300 group-has-[#sidebar-toggle:checked]/shell:translate-x-0 lg:sticky lg:bottom-auto lg:h-[calc(100vh-4rem)] lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:shadow-none lg:group-has-[#sidebar-toggle:checked]/shell:w-0 lg:group-has-[#sidebar-toggle:checked]/shell:border-r-0">
+    class="cosmic-sidebar fixed bottom-0 left-0 top-16 z-30 w-64 max-w-[85vw] -translate-x-full overflow-hidden border-r shadow-2xl shadow-blue-900/10 transition-[width,transform] duration-300 group-has-[#sidebar-toggle:checked]/shell:translate-x-0 lg:sticky lg:bottom-auto lg:h-[calc(100vh-4rem)] lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:shadow-none lg:group-has-[#sidebar-toggle:checked]/shell:w-0 lg:group-has-[#sidebar-toggle:checked]/shell:border-r-0">
     <div class="flex h-full w-64 flex-col">
         <nav class="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4">
             <ul class="mt-4 space-y-1.5">
@@ -56,8 +56,8 @@
                     <li>
                         <a href={{ $item['href'] }} @class([
                             'group flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition duration-300',
-                            'bg-fuchsia-50 font-medium text-fuchsia-600' => $isActive,
-                            'text-slate-500 hover:translate-x-1 hover:bg-violet-50 hover:text-[#2e1065]' => !$isActive,
+                            'cosmic-nav-active font-semibold' => $isActive,
+                            'text-slate-500 hover:translate-x-1 hover:bg-violet-50 hover:text-[#10236f]' => !$isActive,
                         ])>
                             <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="1.8" stroke-linecap="round"

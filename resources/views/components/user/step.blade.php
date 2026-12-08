@@ -1,4 +1,4 @@
-@props(['number', 'title', 'subtitle'])
+﻿@props(['number', 'title', 'subtitle'])
 
 <div class="flex items-center gap-3">
     <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-fuchsia-600 to-violet-700 text-xs font-semibold text-white shadow-md shadow-fuchsia-500/30 ring-1 ring-cyan-300/40 sm:size-11">{{ $number }}</span>

@@ -1,4 +1,4 @@
-@props(['label', 'name', 'placeholder' => '', 'type' => 'text', 'value' => null, 'readonly' => false])
+﻿@props(['label', 'name', 'placeholder' => '', 'type' => 'text', 'value' => null, 'readonly' => false])
 
 <div {{ $attributes->class('flex min-w-0 flex-col gap-1.5') }}>
     <label for="{{ $name }}" class="text-xs font-medium">{{ $label }}</label>

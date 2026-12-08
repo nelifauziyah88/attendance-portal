@@ -1,4 +1,4 @@
-@props(['name', 'value', 'label', 'sublabel' => null, 'checked' => false, 'disabled' => false])
+﻿@props(['name', 'value', 'label', 'sublabel' => null, 'checked' => false, 'disabled' => false])
 
 @php
     $tones = [

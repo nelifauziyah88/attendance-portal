@@ -1,13 +1,13 @@
-@extends('layouts.user')
+﻿@extends('layouts.user')
 
-@section('title', 'D&D 2026 Check-in')
+@section('title', 'Event Check-in')
 
 @section('badge', 'EMPLOYEE CHECK-IN')
 
 @php
     $event = [
         'poster' => 'images/poster.jpeg',
-        'title' => 'D&D 2026',
+        'title' => 'Event',
     ];
 
     $details = [
@@ -32,7 +32,7 @@
         'blur-md pointer-events-none select-none' => $scheduleStatus !== 'active',
     ])>
 
-        <section class="shrink-0 overflow-hidden bg-[#2e1065]">
+<section class="shrink-0 overflow-hidden bg-[#001cff]">
             <button type="button" id="posterTrigger" aria-label="View poster in full screen"
                 class="group relative block w-full cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-fuchsia-400/70">
                 <img src="{{ asset($event['poster']) }}" alt="{{ $event['title'] }}" class="block h-auto w-full"
@@ -169,7 +169,7 @@
                         <path d="M12 7v5l3 2" />
                     </svg>
                 </div>
-                <h2 class="mt-5 text-2xl font-bold text-[#2e1065]">Check-in Belum Dibuka</h2>
+                <h2 class="mt-5 text-2xl font-bold text-[#10236f]">Check-in Belum Dibuka</h2>
                 <p class="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-500">Halaman check-in belum dapat diakses
                     hingga waktu acara dimulai. Silakan kembali setelah waktu yang telah ditentukan.</p>
                 <div class="mt-6 rounded-2xl border border-violet-100 bg-violet-50 p-4">
@@ -202,7 +202,7 @@
                         <path d="M8 12h8" />
                     </svg>
                 </div>
-                <h2 class="mt-5 text-2xl font-bold text-[#2e1065]">Check-in Telah Ditutup</h2>
+                <h2 class="mt-5 text-2xl font-bold text-[#10236f]">Check-in Telah Ditutup</h2>
                 <p class="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-500">Waktu check-in untuk acara ini telah
                     berakhir. Halaman check-in sudah tidak dapat digunakan.</p>
                 <div class="mt-6 rounded-2xl border border-slate-100 bg-slate-50 p-4">
@@ -348,8 +348,8 @@
                     title: titles[type] || titles.error,
                     text: message,
                     confirmButtonText: 'Mengerti',
-                    confirmButtonColor: '#3563ff',
-                    color: '#26346b',
+                    confirmButtonColor: '#001cff',
+                    color: '#10236f',
                     background: '#ffffff',
                 });
             }

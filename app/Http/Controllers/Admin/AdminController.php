@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\MasterAttendance;
 use App\Models\Confirmation;
+use App\Models\Invitation;
 use App\Models\Attendance;
 use App\Models\Prize;
 use App\Models\EventControl;
@@ -142,10 +143,13 @@ class AdminController extends Controller
             ->withQueryString();
 
         $employees->getCollection()->transform(fn (MasterAttendance $employee) => [
+            'id' => $employee->id,
             'badge' => $employee->badge_id,
             'name' => $employee->name,
             'position' => $employee->position ?? '-',
             'department' => $employee->department ?? '-',
+            'whatsapp_number' => $employee->whatsapp_number,
+            'total_points' => $employee->total_points,
             'is_manager' => (bool) $employee->is_manager,
         ]);
 
@@ -164,6 +168,8 @@ class AdminController extends Controller
             'badge_id' => ['required', 'string', 'max:50', Rule::unique('master_attendance', 'badge_id')],
             'name' => ['required', 'string', 'max:255'],
             'department' => ['nullable', 'string', 'max:255'],
+            'whatsapp_number' => ['required', 'string', 'max:32'],
+            'total_points' => ['required', 'integer', 'min:0'],
             'position' => ['nullable', 'string', 'max:255'],
             'is_manager' => ['nullable', 'boolean'],
         ], [
@@ -174,12 +180,90 @@ class AdminController extends Controller
             'badge_id' => $validated['badge_id'],
             'name' => trim($validated['name']),
             'department' => $validated['department'] ?? null,
+            'whatsapp_number' => $validated['whatsapp_number'],
+            'total_points' => $validated['total_points'],
             'position' => $validated['position'] ?? null,
             'is_manager' => $request->boolean('is_manager'),
         ]);
 
+        Invitation::firstOrCreate(['badge_id' => $validated['badge_id']]);
+
         return redirect()->route('admin.employee.index')
-            ->with('success', 'Karyawan berhasil ditambahkan. Ia dapat mengisi RSVP melalui halaman invitation; check-in tersedia setelah RSVP hadir.');
+            ->with('success', 'Peserta berhasil ditambahkan ke master attendance.');
+    }
+
+    public function updateEmployee(Request $request, int $employeeId)
+    {
+        if (! Auth::check()) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
+
+        $employee = MasterAttendance::query()->findOrFail($employeeId);
+        $request->merge([
+            'badge_id' => trim((string) $request->input('badge_id')),
+            'name' => trim((string) $request->input('name')),
+            'whatsapp_number' => trim((string) $request->input('whatsapp_number')),
+        ]);
+
+        $validated = $request->validate([
+            'badge_id' => ['required', 'string', 'max:50', Rule::unique('master_attendance', 'badge_id')->ignore($employee->id)],
+            'name' => ['required', 'string', 'max:255'],
+            'department' => ['nullable', 'string', 'max:255'],
+            'whatsapp_number' => ['nullable', 'string', 'max:32'],
+            'total_points' => ['required', 'integer', 'min:0'],
+            'is_manager' => ['required', 'boolean'],
+        ]);
+
+        $newBadge = $validated['badge_id'];
+        $oldBadge = $employee->badge_id;
+        $attributes = [
+            'badge_id' => $newBadge,
+            'name' => $validated['name'],
+            'department' => $validated['department'] ?: null,
+            'whatsapp_number' => $validated['whatsapp_number'] ?: null,
+            'total_points' => (int) $validated['total_points'],
+            'is_manager' => (bool) $validated['is_manager'],
+        ];
+
+        $updated = DB::transaction(function () use ($employee, $attributes, $oldBadge, $newBadge) {
+            if ($oldBadge === $newBadge) {
+                $employee->update($attributes);
+
+                return $employee->refresh();
+            }
+
+            $originalId = $employee->id;
+            $replacement = MasterAttendance::query()->create(array_merge(
+                $employee->only(['position', 'project', 'company']),
+                $attributes
+            ));
+
+            foreach (['invitations', 'confirmations', 'attendances', 'lucky_spins'] as $table) {
+                DB::table($table)->where('badge_id', $oldBadge)->update(['badge_id' => $newBadge]);
+            }
+
+            DB::table('master_attendance')->where('id', $originalId)->delete();
+            DB::table('master_attendance')->where('id', $replacement->id)->update([
+                'id' => $originalId,
+                'updated_at' => now(),
+            ]);
+
+            return MasterAttendance::query()->findOrFail($originalId);
+        });
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Data peserta berhasil diperbarui.',
+            'employee' => [
+                'id' => $updated->id,
+                'badge_id' => $updated->badge_id,
+                'name' => $updated->name,
+                'department' => $updated->department,
+                'whatsapp_number' => $updated->whatsapp_number,
+                'total_points' => $updated->total_points,
+                'is_manager' => (bool) $updated->is_manager,
+            ],
+        ]);
     }
 
     public function updateManager(Request $request, string $badge)

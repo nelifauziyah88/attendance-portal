@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="h-full">
 
 <head>
@@ -44,7 +44,7 @@
     $forfeited = $forfeited ?? [];
 
     $stats = [
-        ['label' => 'CHECKED IN', 'key' => 'checked', 'value' => $checkedIn],
+        ['label' => ($bypassCheckin ?? false) ? 'PARTICIPANTS' : 'CHECKED IN', 'key' => 'checked', 'value' => $checkedIn],
         ['label' => 'WINNERS', 'key' => 'winners', 'value' => number_format($winners).' / '.number_format($winnerSlots)],
         ['label' => 'ELIGIBLE TO SPIN', 'key' => 'eligible', 'value' => $eligible],
     ];
@@ -56,14 +56,14 @@
         'department' => 'Department',
     ];
 
-    $card = 'rounded-2xl border border-purple-200/70 bg-white p-4 shadow-lg shadow-purple-200/50 sm:p-6';
+    $card = 'rounded-2xl border border-blue-200/80 bg-white p-4 shadow-lg shadow-blue-100 sm:p-6';
 
     $stars =
         '[background-image:radial-gradient(1.5px_1.5px_at_20px_30px,#fff,transparent),radial-gradient(2px_2px_at_90px_140px,#fff,transparent),radial-gradient(1.5px_1.5px_at_160px_60px,#fff,transparent),radial-gradient(2px_2px_at_210px_190px,#fff,transparent),radial-gradient(1px_1px_at_50px_200px,#fff,transparent)] [background-size:240px_240px] [animation:twinkle_4s_ease-in-out_infinite]';
 @endphp
 
 <body
-    class="bg-[#f6f0ff] font-normal text-[#2a0b5c] antialiased [font-family:'Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]">
+    class="cosmic-page bg-white font-normal text-slate-900 antialiased [font-family:'Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]">
     <div class="group/shell flex min-h-screen flex-col">
         <input type="checkbox" id="sidebar-toggle" class="sr-only">
 
@@ -86,10 +86,37 @@
                         <h1
                             class="mt-1 break-words text-2xl font-semibold tracking-tight min-[400px]:text-3xl sm:text-4xl">
                             Lucky Spin</h1>
-                        <p class="mt-2 text-sm text-slate-500">Select one eligible checked-in participant as the next
-                            winner.</p>
+                        <p class="mt-2 text-sm text-slate-500">
+                            @if ($bypassCheckin ?? false)
+                                Spin langsung dari peserta terdaftar di master attendance.
+                            @else
+                                Select one eligible checked-in participant as the next winner.
+                            @endif
+                        </p>
                     </div>
                 </div>
+
+                @if (session('success'))
+                    <div role="status" class="mt-5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-medium text-blue-900">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                <section class="{{ $card }} mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="font-semibold">Mode alur peserta</h2>
+                        <p class="mt-1 text-sm text-slate-600">
+                            {{ ($bypassCheckin ?? false) ? 'Direct Spin aktif: semua peserta master attendance dapat diundi.' : 'Mode normal aktif: peserta wajib RSVP hadir dan check-in.' }}
+                        </p>
+                    </div>
+                    <form method="POST" action="{{ route('admin.lucky-spin.flow-mode.update') }}">
+                        @csrf
+                        <input type="hidden" name="bypass_checkin" value="{{ ($bypassCheckin ?? false) ? '0' : '1' }}">
+                        <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#001cff] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#003eff] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c9cfc]/50">
+                            {{ ($bypassCheckin ?? false) ? 'Matikan Direct Spin' : 'Aktifkan Direct Spin' }}
+                        </button>
+                    </form>
+                </section>
 
                 <section class="mt-6 grid gap-4 md:grid-cols-3">
                     @foreach ($stats as $stat)
@@ -105,17 +132,18 @@
                 </section>
 
                 <section
-                    class="relative mt-6 min-w-0 overflow-hidden rounded-2xl border-2 border-[#5ad2ff]/70 bg-gradient-to-tr from-[#a0237c] via-[#5a1a85] to-[#2a0b5c] px-4 py-6 shadow-[0_0_32px_rgba(74,168,255,.45)] sm:px-10 sm:py-8 [animation:rise_.7s_.4s_ease-out_both]">
+                    class="cosmic-banner relative mt-6 min-w-0 rounded-2xl border-2 border-[#7c9cfc] px-4 py-6 text-white sm:px-10 sm:py-8 [animation:rise_.7s_.4s_ease-out_both]">
                     <div class="{{ $stars }} pointer-events-none absolute inset-0"></div>
 
                     <div class="relative text-center">
-                        <p data-result-note class="break-words text-5xl font-medium tracking-widest text-purple-200"></p>
+                        <p data-result-note class="break-words text-5xl font-medium tracking-widest text-blue-100"></p>
                         <p data-result-name
                             class="mt-1.5 break-words text-lg font-semibold leading-tight tracking-tight text-white empty:hidden sm:text-2xl">
                         </p>
                         <p data-result-badge
-                            class="mt-0.5 break-words text-xs font-medium tracking-widest text-[#bfe6ff] empty:hidden sm:text-sm">
+                            class="mt-0.5 break-words text-xs font-semibold tracking-widest text-[#dbe4ff] empty:hidden sm:text-sm">
                         </p>
+                        <p data-result-department class="mt-1 break-words text-xs font-medium text-blue-100 empty:hidden sm:text-sm"></p>
                     </div>
 
                     <div class="pointer-events-none absolute left-0 top-0 h-0 w-full overflow-hidden opacity-0" aria-hidden="true">
@@ -130,7 +158,7 @@
                         <div class="mt-3 flex items-center justify-center gap-2">
                             <input id="spin-duration" type="number" inputmode="numeric" min="10" max="60"
                                 step="1" value="10" data-duration-input
-                                class="h-11 w-24 rounded-xl border border-purple-200 bg-white px-3 text-center text-base font-semibold text-[#2a0b5c] outline-none transition duration-300 focus:border-[#a0237c] focus:ring-4 focus:ring-purple-100 disabled:opacity-60">
+                                class="h-11 w-24 rounded-xl border border-blue-200 bg-white px-3 text-center text-base font-semibold text-[#10236f] outline-none transition duration-300 focus:border-[#001cff] focus:ring-4 focus:ring-blue-100 disabled:opacity-60">
                             <span class="text-sm text-slate-500">seconds</span>
                         </div>
                         <p class="mt-2 text-[10px] text-slate-400">Min 10 - Max 60 - Synced with display</p>
@@ -138,7 +166,7 @@
 
                     <div class="flex w-full max-w-md flex-wrap justify-center gap-3">
                         <a href="{{ $displayUrl }}" target="_blank" rel="noopener"
-                            class="flex h-12 min-w-[10rem] flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-[#c02a9c] to-[#6a2fe0] px-6 text-sm font-medium text-white shadow-lg shadow-fuchsia-400/40 transition duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-xl hover:shadow-fuchsia-400/50 active:scale-[.98] disabled:pointer-events-none disabled:opacity-60">
+                            class="flex h-12 min-w-[10rem] flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-[#001cff] to-[#003eff] px-6 text-sm font-semibold text-white shadow-lg shadow-blue-300/40 transition duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-xl hover:shadow-blue-300/50 active:scale-[.98] disabled:pointer-events-none disabled:opacity-60">
                             Open Display
                         </a>
                         <button type="button" data-forfeit
@@ -167,7 +195,7 @@
 
                             <button type="button" data-remove-all title="Reset all lucky draw history and make checked-in participants eligible again"
                                 class="inline-flex h-10 items-center justify-center gap-2 rounded-xl border-2 border-rose-700 bg-rose-600 px-5 text-sm font-bold text-white shadow-lg shadow-rose-300/70 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-700 hover:shadow-xl hover:shadow-rose-400/70 active:scale-[.97] disabled:pointer-events-none disabled:opacity-50">
-                                <span aria-hidden="true">↻</span> Reset Drawing
+                                <span aria-hidden="true">»</span> Reset Drawing
                             </button>
                         </div>
                     </div>
@@ -175,7 +203,7 @@
                     <div class="mt-4 max-h-[31rem] overflow-auto overscroll-contain rounded-xl border border-purple-100">
                         <table class="w-full min-w-[44rem] text-left text-sm">
                             <thead>
-                                <tr class="text-[11px] font-semibold uppercase tracking-wider text-[#2a0b5c]">
+                                <tr class="text-[11px] font-semibold uppercase tracking-wider text-[#0b153e]">
                                     <th class="sticky top-0 z-10 w-14 whitespace-nowrap bg-purple-50 px-3 py-3 text-center sm:px-4">No</th>
                                     @foreach ($columns as $label)
                                         <th class="sticky top-0 z-10 whitespace-nowrap bg-purple-50 px-3 py-3 sm:px-4">{{ $label }}</th>
@@ -231,16 +259,21 @@
         const note = document.querySelector('[data-result-note]');
         const resultName = document.querySelector('[data-result-name]');
         const resultBadge = document.querySelector('[data-result-badge]');
+        const resultDepartment = document.querySelector('[data-result-department]');
         const list = document.querySelector('[data-winner-list]');
         const template = document.getElementById('winner-template');
         const durationInput = document.querySelector('[data-duration-input]');
         const channel = 'BroadcastChannel' in window ? new BroadcastChannel('lucky-spin') : null;
 
+        @if (session('flow_mode_changed'))
+            channel?.postMessage({ type: 'refresh' });
+        @endif
+
         const STORAGE_KEY = 'lucky-spin-state';
         const MIN_DURATION = 10;
         const MAX_DURATION = 60;
         const LOOPS = 2;
-        const CONFETTI_COLORS = ['#ffffff', '#e9b6ff', '#ff5fd2', '#5ad2ff', '#ffd666'];
+        const CONFETTI_COLORS = ['#ffffff', '#7c9cfc', '#003eff', '#dbe4ff', '#001cff'];
 
         let participants = JSON.parse(reel.dataset.participants || '[]');
 
@@ -475,7 +508,7 @@
                     ? `<div style="max-height:24rem;overflow:auto;text-align:left">
                         <table style="width:100%;font-size:.85rem">
                         <thead>
-                            <tr style="text-align:left;position:sticky;top:0;background:#f3e8ff">
+                            <tr style="text-align:left;position:sticky;top:0;background:#e9edff">
                             <th class="px-3 py-2">No</th>
                             <th class="px-3 py-2">Badge ID</th>
                             <th class="px-3 py-2">Name</th>
@@ -527,10 +560,11 @@
             return result;
         };
 
-        const setResult = (title, winnerName = '', winnerBadge = '') => {
+        const setResult = (title, winnerName = '', winnerBadge = '', winnerDepartment = '') => {
             note.textContent = title;
             resultName.textContent = winnerName;
             resultBadge.textContent = winnerBadge;
+            resultDepartment.textContent = winnerDepartment;
         };
 
         const applyDuration = (value) => {
@@ -644,7 +678,7 @@
                     icon: 'error',
                     title: 'Draw failed',
                     text: error.message,
-                    confirmButtonColor: '#6a2fe0',
+                    confirmButtonColor: '#003eff',
                 });
             }
         };
@@ -670,7 +704,8 @@
             setResult(
                 'WINNER',
                 winner.name,
-                `BADGE ID: ${winner.badge}`
+                `BADGE ID: ${winner.badge}`,
+                winner.department || 'Department not set'
             );
 
             const winnerIndex = participants.findIndex(
@@ -800,7 +835,7 @@
                 showCancelButton: true,
                 confirmButtonText: 'Yes, remove',
                 cancelButtonText: 'Cancel',
-                confirmButtonColor: '#0284c7',
+                    confirmButtonColor: '#003eff',
                 reverseButtons: true,
                 focusCancel: true,
             });
@@ -855,7 +890,7 @@
                     icon: 'success',
                     title: 'Drawing reset complete',
                     text: `All drawing records were deleted. Check-ins remain saved; ${Number(result.stats.eligible).toLocaleString()} checked-in non-manager participants are now eligible to draw again.`,
-                    confirmButtonColor: '#7a2cc0',
+                    confirmButtonColor: '#001cff',
                 });
                 window.location.reload();
             } catch (error) {

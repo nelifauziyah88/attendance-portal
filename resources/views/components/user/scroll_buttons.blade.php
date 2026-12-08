@@ -1,13 +1,13 @@
-<div class="fixed bottom-5 right-5 z-40 flex flex-col gap-2 sm:bottom-8 sm:right-8">
+﻿<div class="fixed bottom-5 right-5 z-40 flex flex-col gap-2 sm:bottom-8 sm:right-8">
     <button type="button" id="scroll-top-button" aria-label="Scroll to top"
-        class="pointer-events-none flex h-11 w-11 items-center justify-center rounded-full bg-[#6b2dc8] text-white opacity-0 shadow-lg shadow-blue-200/60 transition duration-300 hover:scale-105 hover:bg-[#2a52d9] focus:outline-none focus:ring-4 focus:ring-blue-200">
+        class="pointer-events-none flex h-11 w-11 items-center justify-center rounded-full bg-[#001cff] text-white opacity-0 shadow-lg shadow-blue-200/60 transition duration-300 hover:scale-105 hover:bg-[#003eff] focus:outline-none focus:ring-4 focus:ring-blue-200">
         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
         </svg>
     </button>
 
     <button type="button" id="scroll-bottom-button" aria-label="Scroll to bottom"
-        class="pointer-events-none flex h-11 w-11 items-center justify-center rounded-full bg-[#6b2dc8] text-white opacity-0 shadow-lg shadow-blue-200/60 transition duration-300 hover:scale-105 hover:bg-[#2a52d9] focus:outline-none focus:ring-4 focus:ring-blue-200">
+        class="pointer-events-none flex h-11 w-11 items-center justify-center rounded-full bg-[#001cff] text-white opacity-0 shadow-lg shadow-blue-200/60 transition duration-300 hover:scale-105 hover:bg-[#003eff] focus:outline-none focus:ring-4 focus:ring-blue-200">
         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
         </svg>
