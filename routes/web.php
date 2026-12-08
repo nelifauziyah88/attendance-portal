@@ -29,37 +29,40 @@ Route::post('/check-in', [CheckInController::class, 'store'])->name('checkin.sto
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AdminAuthController::class, 'login'])->name('login.store');
-    Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
 
-    // 1. Ringkasan Dashboard & Statistik Utama
-    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+    Route::middleware('auth')->group(function () {
+        Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
 
-    // 2. Atur Schedule Check-In (Forward to DB for Set Schedule)    
-    Route::post('/schedule', [AdminController::class, 'updateSchedule'])->name('schedule.update');
+        // 1. Ringkasan Dashboard & Statistik Utama
+        Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
-    // 3. Data Master Karyawan (pgsql_portal)
-    Route::get('/employee/information', [AdminController::class, 'employee'])->name('employee.index');
-    Route::post('/employee/information', [AdminController::class, 'storeEmployee'])->name('employee.store');
-    Route::patch('/employee/information/{employeeId}', [AdminController::class, 'updateEmployee'])->whereNumber('employeeId')->name('employee.update');
-    Route::post('/employee/{badge}/manager', [AdminController::class, 'updateManager'])->name('employee.manager');
-    Route::patch('/employee/{badge}/manager', [AdminController::class, 'updateManager'])->name('employee.manager.update');
+        // 2. Atur Schedule Check-In (Forward to DB for Set Schedule)
+        Route::post('/schedule', [AdminController::class, 'updateSchedule'])->name('schedule.update');
 
-    // 4. Rekap Konfirmasi RSVP (pgsql)
-    Route::get('/confirmation/attendance', [AdminController::class, 'confirmation'])->name('confirmation.index');
+        // 3. Data Master Karyawan (pgsql_portal)
+        Route::get('/employee/information', [AdminController::class, 'employee'])->name('employee.index');
+        Route::post('/employee/information', [AdminController::class, 'storeEmployee'])->name('employee.store');
+        Route::patch('/employee/information/{employeeId}', [AdminController::class, 'updateEmployee'])->whereNumber('employeeId')->name('employee.update');
+        Route::post('/employee/{badge}/manager', [AdminController::class, 'updateManager'])->name('employee.manager');
+        Route::patch('/employee/{badge}/manager', [AdminController::class, 'updateManager'])->name('employee.manager.update');
 
-    // 5. Rekap Check-In Hari-H (pgsql)
-    Route::get('/attendance/list', [AdminController::class, 'attendance'])->name('attendance.index');
+        // 4. Rekap Konfirmasi RSVP (pgsql)
+        Route::get('/confirmation/attendance', [AdminController::class, 'confirmation'])->name('confirmation.index');
 
-    // 6. Rekap Hadiah
-    Route::get('/prizes', [AdminController::class, 'prizes'])->name('prizes.index');
+        // 5. Rekap Check-In Hari-H (pgsql)
+        Route::get('/attendance/list', [AdminController::class, 'attendance'])->name('attendance.index');
 
-    Route::prefix('lucky-spin')->name('lucky-spin.')->group(function () {
-        Route::get('/', [LuckySpinController::class, 'index'])->name('index');
-        Route::post('/flow-mode', [LuckySpinController::class, 'updateFlowMode'])->name('flow-mode.update');
-        Route::post('/draw', [LuckySpinController::class, 'draw'])->name('draw');
-        Route::delete('/forfeit/{badge}', [LuckySpinController::class, 'forfeit'])->name('forfeit');
-        Route::delete('/remove/{badge}', [LuckySpinController::class, 'remove'])->name('remove');
-        Route::delete('/reset-drawings', [LuckySpinController::class, 'resetDrawings'])->name('reset-drawings');
-        Route::get('/display', [LuckySpinController::class, 'display'])->name('display');
+        // 6. Rekap Hadiah
+        Route::get('/prizes', [AdminController::class, 'prizes'])->name('prizes.index');
+
+        Route::prefix('lucky-spin')->name('lucky-spin.')->group(function () {
+            Route::get('/', [LuckySpinController::class, 'index'])->name('index');
+            Route::post('/flow-mode', [LuckySpinController::class, 'updateFlowMode'])->name('flow-mode.update');
+            Route::post('/draw', [LuckySpinController::class, 'draw'])->name('draw');
+            Route::delete('/forfeit/{badge}', [LuckySpinController::class, 'forfeit'])->name('forfeit');
+            Route::delete('/remove/{badge}', [LuckySpinController::class, 'remove'])->name('remove');
+            Route::delete('/reset-drawings', [LuckySpinController::class, 'resetDrawings'])->name('reset-drawings');
+            Route::get('/display', [LuckySpinController::class, 'display'])->name('display');
+        });
     });
 });
